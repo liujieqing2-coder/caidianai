@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>创维彩电"智领未来"全场景AI应用大赛</title>
+    <style>
+        :root {
+            --primary: #0A5EB0;
+            --primary-dark: #073D76;
+            --primary-light: #E8F1FB;
+            --accent: #00C6FF;
+            --accent-glow: rgba(0, 198, 255, 0.3);
+            --white: #FFFFFF;
+            --bg: #F5F7FA;
+            --text: #1A1A1A;
+            --text-secondary: #5A6A7A;
+            --text-light: #8A9AAA;
+            --border: #E0E8F0;
+            --card-shadow: 0 2px 12px rgba(10, 94, 176, 0.08);
+            --card-shadow-hover: 0 6px 24px rgba(10, 94, 176, 0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3.5rem 1.5rem 2rem;
+            background: linear-gradient(160deg, #073D76 0%, #0A5EB0 35%, #1A7FD4 65%, #00C6FF 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(0, 198, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-2%, -1%); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-particles span {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        .hero-particles span:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; animation-duration: 7s; }
+        .hero-particles span:nth-child(2) { top: 25%; left: 80%; animation-delay: 1s; animation-duration: 9s; }
+        .hero-particles span:nth-child(3) { top: 60%; left: 20%; animation-delay: 2s; animation-duration: 6s; }
+        .hero-particles span:nth-child(4) { top: 75%; left: 70%; animation-delay: 3s; animation-duration: 8s; }
+        .hero-particles span:nth-child(5) { top: 40%; left: 50%; animation-delay: 4s; animation-duration: 10s; }
+        .hero-particles span:nth-child(6) { top: 85%; left: 40%; animation-delay: 1.5s; animation-duration: 7.5s; }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-20px) scale(1.5); opacity: 0.7; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.375rem 1rem;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.05em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title .highlight {
+            display: block;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFFFFF, #B3E5FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 0.25rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9375rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-info-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 0.625rem;
+            text-align: center;
+        }
+
+        .hero-info-item .label {
+            font-size: 0.6875rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-info-item .value {
+            font-size: 0.8125rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .hero-value-prop {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-value-prop h3 {
+            font-size: 0.8125rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .hero-value-prop p {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+        }
+
+        .hero-nav {
+            display: flex;
+            gap: 0.625rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.625rem 1.125rem;
+            border-radius: 24px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-nav-btn.primary {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-nav-btn.primary:active {
+            transform: scale(0.96);
+        }
+
+        .hero-nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-nav-btn.secondary:active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-nav-btn .arrow {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.375rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.6875rem;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        .hero-scroll-hint .scroll-icon {
+            width: 20px;
+            height: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .hero-scroll-hint .scroll-icon::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 2px;
+            animation: scrollDot 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(5px); }
+        }
+
+        @keyframes scrollDot {
+            0%, 100% { opacity: 1; top: 6px; }
+            50% { opacity: 0.3; top: 14px; }
+        }
+
+        /* ===== Timeline Section ===== */
+        .timeline-section {
+            padding: 3rem 1.25rem;
+            background: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5625rem;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            border-radius: 1px;
+        }
+
+        .timeline-phase {
+            position: relative;
+            margin-bottom: 1.75rem;
+        }
+
+        .timeline-phase:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2rem;
+            top: 0.25rem;
+            width: 1.125rem;
+            height: 1.125rem;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--primary);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-dot::after {
+            content: '';
+            width: 0.375rem;
+            height: 0.375rem;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .timeline-phase:nth-child(2) .timeline-dot {
+            border-color: #1A7FD4;
+        }
+
+        .timeline-phase:nth-child(2) .timeline-dot::after {
+            background: #1A7FD4;
+        }
+
+        .timeline-phase:nth-child(3) .timeline-dot {
+            border-color: var(--accent);
+        }
+
+        .timeline-phase:nth-child(3) .timeline-dot::after {
+            background: var(--accent);
+        }
+
+        .timeline-card {
+            background: var(--primary-light);
+            border-radius: var(--radius);
+            padding: 1.125rem 1rem;
+            border-left: 3px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-phase:nth-child(2) .timeline-card {
+            border-left-color: #1A7FD4;
+            background: #EDF5FD;
+        }
+
+        .timeline-phase:nth-child(3) .timeline-card {
+            border-left-color: var(--accent);
+            background: #E8FAFF;
+        }
+
+        .timeline-phase-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.625rem;
+        }
+
+        .timeline-phase-tag {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: var(--white);
+            background: var(--primary);
+            padding: 0.1875rem 0.625rem;
+            border-radius: 10px;
+        }
+
+        .timeline-phase:nth-child(2) .timeline-phase-tag {
+            background: #1A7FD4;
+        }
+
+        .timeline-phase:nth-child(3) .timeline-phase-tag {
+            background: #00A8E8;
+        }
+
+        .timeline-phase-date {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .timeline-phase-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-nodes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-node {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: var(--white);
+            padding: 0.3125rem 0.625rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .timeline-node .node-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .timeline-phase:nth-child(2) .timeline-node .node-dot {
+            background: #1A7FD4;
+        }
+
+        .timeline-phase:nth-child(3) .timeline-node .node-dot {
+            background: #00A8E8;
+        }
+
+        .timeline-desc {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== Awards Section ===== */
+        .awards-section {
+            padding: 3rem 1.25rem;
+            background: var(--bg);
+        }
+
+        .awards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .award-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .award-card-header {
+            padding: 1rem 1.125rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .award-icon {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .award-card:nth-child(1) .award-icon {
+            background: linear-gradient(135deg, #E8F1FB, #D0E6F9);
+        }
+
+        .award-card:nth-child(2) .award-icon {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+        }
+
+        .award-card:nth-child(3) .award-icon {
+            background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+        }
+
+        .award-card:nth-child(4) .award-icon {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+        }
+
+        .award-name {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .award-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.125rem;
+        }
+
+        .award-card-body {
+            padding: 0 1.125rem 1rem;
+        }
+
+        .award-amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.375rem;
+        }
+
+        .award-card:nth-child(3) .award-amount {
+            color: #E6A200;
+            font-size: 1.75rem;
+        }
+
+        .award-card:nth-child(2) .award-amount {
+            color: #E67E00;
+        }
+
+        .award-desc {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .award-card.featured {
+            border: 2px solid #FFD54F;
+            position: relative;
+        }
+
+        .award-card.featured::before {
+            content: '年度最高荣誉';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, #FFD54F, #FFA000);
+            color: var(--white);
+            font-size: 0.625rem;
+            font-weight: 700;
+            padding: 0.25rem 0.625rem;
+            border-radius: 0 0 0 8px;
+        }
+
+        .award-extras {
+            margin-top: 1rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.125rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
+
+        .award-extras h3 {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .extras-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.625rem;
+        }
+
+        .extra-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+        }
+
+        .extra-item-icon {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 6px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .extra-item-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* ===== Form Section ===== */
+        .form-section {
+            padding: 3rem 1.25rem 2rem;
+            background: var(--white);
+        }
+
+        .form-container {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 1.5rem 1.125rem;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label .required {
+            color: #E53935;
+            margin-left: 0.125rem;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 0.875rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.9375rem;
+            color: var(--text);
+            background: var(--white);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 94, 176, 0.1);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.375rem;
+        }
+
+        .char-count.warning {
+            color: #E53935;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .radio-item {
+            position: relative;
+        }
+
+        .radio-item input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-item label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5625rem 0.875rem;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--white);
+            user-select: none;
+        }
+
+        .radio-item label::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .radio-item input:checked + label {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .radio-item input:checked + label::before {
+            border-color: var(--primary);
+            background: var(--primary);
+            box-shadow: inset 0 0 0 2px var(--white);
+        }
+
+        .member-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .member-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .member-row .form-input {
+            flex: 1;
+        }
+
+        .member-row .dept-input {
+            flex: 0.8;
+        }
+
+        .btn-add-member {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 0.875rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1.5px dashed var(--primary);
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-add-member:active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-remove-member {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            border: none;
+            background: #FFEBEE;
+            color: #E53935;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove-member:active {
+            background: #E53935;
+            color: var(--white);
+        }
+
+        .form-note {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.75rem;
+            background: #FFF8E1;
+            border-radius: var(--radius-sm);
+            margin-top: 1.25rem;
+            font-size: 0.8125rem;
+            color: #E6A200;
+            font-weight: 500;
+        }
+
+        .form-note .icon {
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .form-deadline {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--primary), #1A7FD4);
+            border-radius: var(--radius-sm);
+            color: var(--white);
+        }
+
+        .form-deadline .deadline-label {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .form-deadline .deadline-time {
+            font-size: 1.125rem;
+            font-weight: 800;
+            margin-top: 0.125rem;
+        }
+
+        .form-submit {
+            margin-top: 1.5rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--primary), #1A7FD4);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.0625rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(10, 94, 176, 0.3);
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-submit .btn-loading {
+            display: none;
+        }
+
+        .btn-submit.loading .btn-text {
+            opacity: 0;
+        }
+
+        .btn-submit.loading .btn-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            gap: 0.5rem;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .form-principle {
+            text-align: center;
+            margin-top: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed;
+            top: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .toast.error {
+            border-left: 4px solid #E53935;
+        }
+
+        .toast-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .toast-message {
+            font-size: 0.875rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            padding: 1.5rem 1.25rem;
+            background: var(--primary-dark);
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.8;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        /* ===== Back to Top ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.25rem;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            box-shadow: 0 4px 15px rgba(10, 94, 176, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:active {
+            transform: scale(0.9);
+        }
+
+        /* ===== Responsive ===== */
+        @media screen and (min-width: 375px) {
+            .hero-title {
+                font-size: 1.875rem;
+            }
+            .hero-title .highlight {
+                font-size: 2.125rem;
+            }
+        }
+
+        @media screen and (min-width: 414px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-title .highlight {
+                font-size: 2.25rem;
+            }
+        }
+
+        @media screen and (min-width: 768px) {
+            html {
+                font-size: 17px;
+            }
+
+            .hero-content {
+                max-width: 520px;
+            }
+
+            .hero-info-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .awards-list {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .award-extras {
+                grid-column: 1 / -1;
+            }
+
+            .extras-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .form-container {
+                padding: 2rem;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media screen and (min-width: 1024px) {
+            html {
+                font-size: 18px;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .awards-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .award-card:nth-child(3) {
+                grid-column: span 1;
+            }
+
+            .award-extras {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media screen and (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-particles">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">SKYWORTH AI COMPETITION 2026</div>
+            <h1 class="hero-title">
+                创维彩电
+                <span class="highlight">"智领未来"</span>
+                全场景AI应用大赛
+            </h1>
+            <p class="hero-subtitle">
+                以AI赋能全场景应用创新，激发组织活力，<br>推动彩电业务智能化转型升级
+            </p>
+            <div class="hero-info-grid">
+                <div class="hero-info-item">
+                    <div class="label">主办单位</div>
+                    <div class="value">创维彩电公司</div>
+                </div>
+                <div class="hero-info-item">
+                    <div class="label">承办单位</div>
+                    <div class="value">彩电运营中心</div>
+                </div>
+                <div class="hero-info-item">
+                    <div class="label">参赛对象</div>
+                    <div class="value">彩电全体员工</div>
+                </div>
+                <div class="hero-info-item">
+                    <div class="label">参赛形式</div>
+                    <div class="value">团队参赛</div>
+                </div>
+            </div>
+            <div class="hero-value-prop">
+                <h3>💡 大赛核心价值</h3>
+                <p>聚焦彩电全场景AI应用，以赛促学、以赛促创、以赛促用，加速AI技术在产品研发、营销服务、运营管理等领域的深度落地</p>
+            </div>
+            <div class="hero-nav">
+                <a href="#timeline" class="hero-nav-btn primary">
+                    赛程安排 <span class="arrow">→</span>
+                </a>
+                <a href="#awards" class="hero-nav-btn secondary">奖项设置</a>
+                <a href="#register" class="hero-nav-btn secondary">立即报名</a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <div class="scroll-icon"></div>
+            <span>下滑了解更多</span>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-title">
+            <h2>比赛进程</h2>
+            <p>三阶段赛程，全程护航AI创新落地</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-phase">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-phase-header">
+                        <span class="timeline-phase-tag">第一阶段</span>
+                        <span class="timeline-phase-date">5.12 — 6月底</span>
+                    </div>
+                    <div class="timeline-phase-title">启动·组队·实践·评比</div>
+                    <div class="timeline-nodes">
+                        <span class="timeline-node"><span class="node-dot"></span>大赛启动</span>
+                        <span class="timeline-node"><span class="node-dot"></span>自由组队</span>
+                        <span class="timeline-node"><span class="node-dot"></span>实践开发</span>
+                        <span class="timeline-node"><span class="node-dot"></span>阶段评比</span>
+                    </div>
+                    <p class="timeline-desc">大赛正式启动，参赛团队围绕AI应用课题自由组建，开展实践开发并完成第一阶段成果评比</p>
+                </div>
+            </div>
+            <div class="timeline-phase">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-phase-header">
+                        <span class="timeline-phase-tag">第二阶段</span>
+                        <span class="timeline-phase-date">7月 — 9月</span>
+                    </div>
+                    <div class="timeline-phase-title">线性融合·月度评比</div>
+                    <div class="timeline-nodes">
+                        <span class="timeline-node"><span class="node-dot"></span>7月评比</span>
+                        <span class="timeline-node"><span class="node-dot"></span>8月评比</span>
+                        <span class="timeline-node"><span class="node-dot"></span>9月评比</span>
+                    </div>
+                    <p class="timeline-desc">持续推进AI应用与业务场景的线性融合，按月度评比机制跟踪项目进展，持续优化迭代</p>
+                </div>
+            </div>
+            <div class="timeline-phase">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-phase-header">
+                        <span class="timeline-phase-tag">第三阶段</span>
+                        <span class="timeline-phase-date">10月 — 12月</span>
+                    </div>
+                    <div class="timeline-phase-title">年度评选·全面改善</div>
+                    <div class="timeline-nodes">
+                        <span class="timeline-node"><span class="node-dot"></span>年度评选</span>
+                        <span class="timeline-node"><span class="node-dot"></span>成果展示</span>
+                        <span class="timeline-node"><span class="node-dot"></span>全面改善</span>
+                    </div>
+                    <p class="timeline-desc">开展年度总评选，展示优秀AI应用成果，推动全面改善落地，实现AI价值最大化</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards-section" id="awards">
+        <div class="section-title">
+            <h2>比赛奖励</h2>
+            <p>丰厚奖金与全方位资源支持</p>
+        </div>
+        <div class="awards-list">
+            <div class="award-card">
+                <div class="award-card-header">
+                    <div class="award-icon">💡</div>
+                    <div>
+                        <div class="award-name">微创新奖</div>
+                        <div class="award-subtitle">鼓励小步快跑的AI微创新</div>
+                    </div>
+                </div>
+                <div class="award-card-body">
+                    <div class="award-amount">200 - 500 元</div>
+                    <p class="award-desc">针对日常工作中运用AI工具实现流程优化、效率提升的小型创新项目，按成果质量给予奖励</p>
+                </div>
+            </div>
+            <div class="award-card">
+                <div class="award-card-header">
+                    <div class="award-icon">🏆</div>
+                    <div>
+                        <div class="award-name">月度五大类AI应用奖</div>
+                        <div class="award-subtitle">每月评选五大类别优秀应用</div>
+                    </div>
+                </div>
+                <div class="award-card-body">
+                    <div class="award-amount">1,000 - 3,000 元</div>
+                    <p class="award-desc">每月从产品研发、营销服务、运营管理、技术创新、用户体验五大类别中评选优秀AI应用项目</p>
+                </div>
+            </div>
+            <div class="award-card featured">
+                <div class="award-card-header">
+                    <div class="award-icon">👑</div>
+                    <div>
+                        <div class="award-name">年度大奖</div>
+                        <div class="award-subtitle">年度最高荣誉</div>
+                    </div>
+                </div>
+                <div class="award-card-body">
+                    <div class="award-amount">50,000 元 + 带薪旅游</div>
+                    <p class="award-desc">年度最具价值的AI应用项目，除5万元奖金外，更享带薪旅游奖励，表彰卓越创新贡献</p>
+                </div>
+            </div>
+            <div class="award-extras">
+                <h3>🎁 附加激励支持</h3>
+                <div class="extras-grid">
+                    <div class="extra-item">
+                        <div class="extra-item-icon">⚡</div>
+                        <div class="extra-item-text">配套算力支持</div>
+                    </div>
+                    <div class="extra-item">
+                        <div class="extra-item-icon">📚</div>
+                        <div class="extra-item-text">专业培训资源</div>
+                    </div>
+                    <div class="extra-item">
+                        <div class="extra-item-icon">🔒</div>
+                        <div class="extra-item-text">VPN服务保障</div>
+                    </div>
+                    <div class="extra-item">
+                        <div class="extra-item-icon">🧠</div>
+                        <div class="extra-item-text">智库资源共享</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="form-section" id="register">
+        <div class="section-title">
+            <h2>报名申报</h2>
+            <p>一个课题一张表，在线填写即可报名</p>
+        </div>
+        <div class="form-container">
+            <form id="registrationForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label">课题名称<span class="required">*</span></label>
+                    <input type="text" class="form-input" id="projectName" placeholder="请输入AI应用课题名称" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">评比类型<span class="required">*</span></label>
+                    <div class="radio-group" id="categoryGroup">
+                        <div class="radio-item">
+                            <input type="radio" name="category" id="cat1" value="产品研发" required>
+                            <label for="cat1">产品研发</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="category" id="cat2" value="营销服务">
+                            <label for="cat2">营销服务</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="category" id="cat3" value="运营管理">
+                            <label for="cat3">运营管理</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="category" id="cat4" value="技术创新">
+                            <label for="cat4">技术创新</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="category" id="cat5" value="用户体验">
+                            <label for="cat5">用户体验</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">队长信息<span class="required">*</span></label>
+                    <div class="member-row">
+                        <input type="text" class="form-input" id="leaderName" placeholder="姓名" required>
+                        <input type="text" class="form-input dept-input" id="leaderDept" placeholder="部门" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">组员信息</label>
+                    <div class="member-inputs" id="memberInputs">
+                        <div class="member-row">
+                            <input type="text" class="form-input" placeholder="组员姓名">
+                            <input type="text" class="form-input dept-input" placeholder="部门">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-member" id="addMemberBtn">+ 添加组员</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">痛点描述<span class="required">*</span></label>
+                    <textarea class="form-textarea" id="painPoint" placeholder="请描述当前业务中需要用AI解决的痛点问题（限500字以内）" maxlength="500" required></textarea>
+                    <div class="char-count" id="charCount">0 / 500</div>
+                </div>
+
+                <div class="form-note">
+                    <span class="icon">⚠️</span>
+                    <span>遵循"一个课题一张表"原则，如申报多个课题请分别提交</span>
+                </div>
+
+                <div class="form-deadline">
+                    <div class="deadline-label">报名截止时间</div>
+                    <div class="deadline-time">2026年5月24日 18:00</div>
+                </div>
+
+                <div class="form-submit">
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="btn-text">提交报名</span>
+                        <span class="btn-loading"><span class="spinner"></span>提交中...</span>
+                    </button>
+                </div>
+
+                <p class="form-principle">一个课题一张表 · 多课题请分别提交</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>创维彩电"智领未来"全场景AI应用大赛<br>© 2026 创维彩电公司 · 彩电运营中心</p>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="返回顶部">↑</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script>
+        (function () {
+            var charCount = document.getElementById('charCount');
+            var painPoint = document.getElementById('painPoint');
+            var addMemberBtn = document.getElementById('addMemberBtn');
+            var memberInputs = document.getElementById('memberInputs');
+            var form = document.getElementById('registrationForm');
+            var submitBtn = document.getElementById('submitBtn');
+            var backToTop = document.getElementById('backToTop');
+            var toast = document.getElementById('toast');
+            var toastIcon = document.getElementById('toastIcon');
+            var toastMessage = document.getElementById('toastMessage');
+            var memberCount = 1;
+            var MAX_MEMBERS = 8;
+
+            painPoint.addEventListener('input', function () {
+                var len = this.value.length;
+                charCount.textContent = len + ' / 500';
+                if (len > 450) {
+                    charCount.classList.add('warning');
+                } else {
+                    charCount.classList.remove('warning');
+                }
+            });
+
+            addMemberBtn.addEventListener('click', function () {
+                if (memberCount >= MAX_MEMBERS) {
+                    showToast('最多添加' + MAX_MEMBERS + '名组员', 'error');
+                    return;
+                }
+                memberCount++;
+                var row = document.createElement('div');
+                row.className = 'member-row';
+                row.innerHTML = '<input type="text" class="form-input" placeholder="组员姓名">' +
+                    '<input type="text" class="form-input dept-input" placeholder="部门">' +
+                    '<button type="button" class="btn-remove-member">×</button>';
+                row.querySelector('.btn-remove-member').addEventListener('click', function () {
+                    row.remove();
+                    memberCount--;
+                });
+                memberInputs.appendChild(row);
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                var projectName = document.getElementById('projectName').value.trim();
+                var category = document.querySelector('input[name="category"]:checked');
+                var leaderName = document.getElementById('leaderName').value.trim();
+                var leaderDept = document.getElementById('leaderDept').value.trim();
+                var painPointVal = painPoint.value.trim();
+
+                if (!projectName) {
+                    showToast('请填写课题名称', 'error');
+                    document.getElementById('projectName').focus();
+                    return;
+                }
+                if (!category) {
+                    showToast('请选择评比类型', 'error');
+                    return;
+                }
+                if (!leaderName) {
+                    showToast('请填写队长姓名', 'error');
+                    document.getElementById('leaderName').focus();
+                    return;
+                }
+                if (!leaderDept) {
+                    showToast('请填写队长部门', 'error');
+                    document.getElementById('leaderDept').focus();
+                    return;
+                }
+                if (!painPointVal) {
+                    showToast('请填写痛点描述', 'error');
+                    painPoint.focus();
+                    return;
+                }
+                if (painPointVal.length > 500) {
+                    showToast('痛点描述不能超过500字', 'error');
+                    painPoint.focus();
+                    return;
+                }
+
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+
+                setTimeout(function () {
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+
+                    var members = [];
+                    var memberRows = memberInputs.querySelectorAll('.member-row');
+                    memberRows.forEach(function (row) {
+                        var inputs = row.querySelectorAll('.form-input');
+                        var name = inputs[0].value.trim();
+                        var dept = inputs[1].value.trim();
+                        if (name || dept) {
+                            members.push({ name: name, dept: dept });
+                        }
+                    });
+
+                    var formData = {
+                        projectName: projectName,
+                        category: category.value,
+                        leader: { name: leaderName, dept: leaderDept },
+                        members: members,
+                        painPoint: painPointVal,
+                        submitTime: new Date().toISOString()
+                    };
+
+                    console.log('报名数据：', formData);
+
+                    showToast('报名提交成功！我们将尽快与您联系', 'success');
+                    form.reset();
+                    charCount.textContent = '0 / 500';
+                    charCount.classList.remove('warning');
+
+                    var extraRows = memberInputs.querySelectorAll('.member-row');
+                    for (var i = 1; i < extraRows.length; i++) {
+                        extraRows[i].remove();
+                    }
+                    memberCount = 1;
+                }, 1500);
+            });
+
+            function showToast(message, type) {
+                toast.className = 'toast ' + type;
+                toastIcon.textContent = type === 'success' ? '✅' : '❌';
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                setTimeout(function () {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            window.addEventListener('scroll', function () {
+                if (window.pageYOffset > 400) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            var heroNavBtns = document.querySelectorAll('.hero-nav-btn');
+            heroNavBtns.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    var href = btn.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        var target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
